@@ -1,8 +1,8 @@
 # Infinite Zoom Recap Skill (`无限循环缩放`)
 
-An Antigravity Agent Skill and standalone CLI renderer for creating seamless looping Droste infinite-zoom-in (**"2026无限循环缩放" / "套娃缩放" / "My2026 memories"**) recap videos from any batch of images and video clips (3+ items, ideal around 16).
+A **universal AI Agent Skill** (`SKILL.md` standard — works with **Claude Code, Codex, Cursor, Antigravity, Gemini CLI**, and any `SKILL.md`-compatible agent) plus a standalone Python CLI renderer for creating seamless looping Droste infinite-zoom-in (**"2026无限循环缩放" / "套娃缩放" / "My2026 memories"**) recap videos from any batch of images and video clips (3+ items, ideal around 16).
 
-一个可复用的 **Antigravity Skill**（也可作为独立 Python CLI 使用）：给定 ~16 张（或任意 3+ 张）图片/视频，一键生成首尾无缝衔接的 **无限循环缩放** 回顾视频，同时输出 **暖琥珀手写文字 + 复古微尘版** 与 **无字纯净版**。
+一个**通用的 AI Agent Skill**（兼容 **Claude Code / Codex / Cursor / Antigravity / Gemini CLI** 等任意支持 `SKILL.md` 规范的 Agent，也可作为独立 Python CLI 直接运行）：给定 ~16 张（或任意 3+ 张）图片/视频，一键生成首尾无缝衔接的 **无限循环缩放** 回顾视频，同时输出 **暖琥珀手写文字 + 复古微尘版** 与 **无字纯净版**。
 
 ---
 
@@ -33,19 +33,24 @@ An Antigravity Agent Skill and standalone CLI renderer for creating seamless loo
 
 ---
 
-## Installation as an Antigravity Skill / 安装为全局 Skill
+## Installation as a Universal Agent Skill / 安装为通用 Skill
 
-**Windows (PowerShell):**
-```powershell
-git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git "$env:USERPROFILE\.gemini\config\skills\infinite-zoom-recap"
-```
+只需把本仓库克隆到你所用 AI Agent 的 `skills` 目录即可（目录名建议保持 `infinite-zoom-recap`）：
 
-**macOS / Linux:**
-```bash
-git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git ~/.gemini/config/skills/infinite-zoom-recap
-```
+| Agent / 场景 | 目标目录 | 安装命令 |
+| :--- | :--- | :--- |
+| **Claude Code** | `~/.claude/skills/infinite-zoom-recap` | `git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git ~/.claude/skills/infinite-zoom-recap` |
+| **Codex** | `~/.codex/skills/infinite-zoom-recap` | `git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git ~/.codex/skills/infinite-zoom-recap` |
+| **Cursor** | `~/.cursor/skills/infinite-zoom-recap` | `git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git ~/.cursor/skills/infinite-zoom-recap` |
+| **Antigravity / Gemini** | `~/.gemini/config/skills/infinite-zoom-recap` | `git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git ~/.gemini/config/skills/infinite-zoom-recap` |
+| **项目级通用目录** | `.agents/skills/infinite-zoom-recap`（或 `.claude/skills/...`） | `git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git .agents/skills/infinite-zoom-recap` |
 
-安装完成后，在 Antigravity 中直接发送文件夹路径或一组图片/视频，说 *“用这个文件夹做 2026 无限循环缩放视频”* 即可自动触发此 Skill。
+> **Windows PowerShell 提示**：把命令里的 `~` 换成 `$env:USERPROFILE` 即可，例如：
+> ```powershell
+> git clone https://github.com/zzj1417355836/infinite-zoom-recap-skill.git "$env:USERPROFILE\.claude\skills\infinite-zoom-recap"
+> ```
+
+安装完成后，在**任意支持 Skill 的 AI Agent** 中直接发送文件夹路径或一组图片/视频，说 *“用这个文件夹做 2026 无限循环缩放视频”* 即可自动触发。
 
 ---
 
