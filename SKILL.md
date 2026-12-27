@@ -22,9 +22,9 @@ Renders seamless-loop infinite zoom-in videos modeled after the `"2026无限循�
 
 ### 1. Check Dependencies
 Ensure `ffmpeg`, `ffprobe`, and Python packages `cv2`, `PIL`, and `numpy` are available:
-```powershell
+```bash
 python -c "import cv2, PIL, numpy; print('OK')"
-ffmpeg -version | Select-Object -First 1
+ffmpeg -version
 ```
 If `cv2` or `PIL` is missing, install with `pip install pillow opencv-python-headless`.
 
@@ -44,11 +44,11 @@ Optional JSON manifest format (`--manifest shots.json`):
 - `start` / `duration` / `crop` (videos only): `crop` is an FFmpeg crop expression `w:h:x:y` applied before scaling.
 
 ### 3. Render
-Run [render_infinite_zoom.py](./scripts/render_infinite_zoom.py):
+Resolve `<skill-dir>` as the directory containing this `SKILL.md` and run [render_infinite_zoom.py](./scripts/render_infinite_zoom.py):
 
 - **From an ordered list of files** (outputs both versions):
   ```bash
-  python ~/.gemini/config/skills/infinite-zoom-recap/scripts/render_infinite_zoom.py \
+  python "<skill-dir>/scripts/render_infinite_zoom.py" \
     --inputs "a.png" "b.mp4" "c.jpg" \
     --bgm "bgm.mp3" \
     --out-dir "./output" \
@@ -56,7 +56,7 @@ Run [render_infinite_zoom.py](./scripts/render_infinite_zoom.py):
   ```
 - **From a folder** (natural sort order):
   ```bash
-  python ~/.gemini/config/skills/infinite-zoom-recap/scripts/render_infinite_zoom.py \
+  python "<skill-dir>/scripts/render_infinite_zoom.py" \
     --input-dir "./media" \
     --bgm "bgm.mp3" \
     --out-dir "./output" \
@@ -64,7 +64,7 @@ Run [render_infinite_zoom.py](./scripts/render_infinite_zoom.py):
   ```
 - **From a JSON manifest** (precise clip timestamps/crops):
   ```bash
-  python ~/.gemini/config/skills/infinite-zoom-recap/scripts/render_infinite_zoom.py \
+  python "<skill-dir>/scripts/render_infinite_zoom.py" \
     --manifest "shots.json" \
     --bgm "bgm.mp3" \
     --out-dir "./output" \
@@ -83,5 +83,5 @@ Useful optional flags:
 
 ### 4. Verify Output
 1. Inspect both generated MP4s with `ffprobe` (confirm resolution, `30/1` fps, expected duration, `yuv420p`, AAC audio stream when BGM enabled).
-2. Extract 2–3 frames (`f=0`, mid-shot, final frame) into a scratch directory and visually verify with `read_file`: no black bars, bezels, or watermark strips; legible text on the text version; spotless clean version; seamless return to Shot 0 at the end.
-3. Return clickable `file://` links to the finished outputs and summarize the shot order.
+2. Extract 2–3 frames (`f=0`, mid-shot, final frame) into a temporary directory and inspect them visually with your image viewer / file-reading tool: confirm no black bars, bezels, or watermark strips; legible text on the text version; spotless clean version; and seamless return to Shot 0 at the end.
+3. Return links to the finished outputs and summarize the shot order.
