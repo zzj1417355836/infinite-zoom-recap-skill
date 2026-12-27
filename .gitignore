@@ -1,0 +1,16 @@
+# Local / copyrighted audio assets (not bundled publicly)
+resources/*.mp3
+resources/*.wav
+resources/*.m4a
+resources/*.flac
+
+# Rendered outputs
+*.mp4
+*.mov
+*.mkv
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
